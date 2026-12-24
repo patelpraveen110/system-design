@@ -18,9 +18,9 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping
-    public ResponseEntity<String> createUser(@RequestBody UserDetails userDetails) {
-        String result = userService.createUser(userDetails);
-        return ResponseEntity.status(HttpStatus.CREATED).body(result);
+    public ResponseEntity<Void> createUser(@RequestBody UserDetails userDetails) {
+        userService.createUser(userDetails);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 }
 
